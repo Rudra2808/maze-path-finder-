@@ -1,0 +1,440 @@
+/* ------------------------
+   Global Layout & Typography
+   ------------------------ */
+
+   :root {
+    --bg-page: #f3f4f6;
+    --bg-card: #ffffff;
+    --border-subtle: #e5e7eb;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+  
+    --color-wall: #000000;
+    --color-empty: #ffffff;
+    --color-visited: #bfdbfe;
+    --color-frontier: #fb923c;
+    --color-path: #22c55e;
+    --color-start: #2563eb;
+    --color-end: #dc2626;
+    --color-grid-line: #e5e7eb;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+  }
+  
+  body {
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* ------------------------
+     App Shell
+     ------------------------ */
+  
+  .app-root {
+    width: 100%;
+    max-width: 1200px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 4px;
+  }
+  
+  .title-block h1 {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  
+  .subtitle {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  
+  .app-main {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+    gap: 16px;
+    align-items: flex-start;
+  }
+  
+  .app-footer {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 4px 0 8px;
+  }
+  
+  /* ------------------------
+     Cards & Panels
+     ------------------------ */
+  
+  .card {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .card-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  
+  .card-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  
+  .card-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  
+  .card-body {
+    padding: 12px 16px 16px;
+  }
+  
+  .visualization-panel,
+  .controls-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  /* ------------------------
+     Canvas & Legend
+     ------------------------ */
+  
+  .canvas-wrapper {
+    padding: 12px 16px 16px;
+  }
+  
+  #mazeCanvas {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    border-radius: 8px;
+    background-color: #f9fafb;
+    border: 1px solid var(--border-subtle);
+  }
+  
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 0 16px 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  
+  .legend-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+  }
+  
+  .legend-color.wall {
+    background-color: var(--color-wall);
+  }
+  .legend-color.empty {
+    background-color: var(--color-empty);
+  }
+  .legend-color.visited {
+    background-color: var(--color-visited);
+  }
+  .legend-color.frontier {
+    background-color: var(--color-frontier);
+  }
+  .legend-color.path {
+    background-color: var(--color-path);
+  }
+  .legend-color.start {
+    background-color: var(--color-start);
+  }
+  .legend-color.end {
+    background-color: var(--color-end);
+  }
+  
+  /* ------------------------
+     Stats & Status
+     ------------------------ */
+  
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 8px 16px 14px;
+    border-top: 1px solid var(--border-subtle);
+    background-color: #f9fafb;
+  }
+  
+  .stat-item {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    font-size: 0.8rem;
+  }
+  
+  .stat-label {
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  
+  .stat-value {
+    font-weight: 600;
+    color: var(--accent);
+  }
+  
+  #statusText {
+    color: #374151;
+  }
+  
+  /* ------------------------
+     Buttons & Form Controls
+     ------------------------ */
+  
+  .button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  
+  button {
+    font: inherit;
+    border-radius: 999px;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+    outline: none;
+  }
+  
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+  }
+  
+  .primary-btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+  }
+  
+  .primary-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    transform: translateY(-1px);
+  }
+  
+  .secondary-btn {
+    background-color: #ffffff;
+    color: #111827;
+    border: 1px solid var(--border-subtle);
+  }
+  
+  .secondary-btn:hover:not(:disabled) {
+    background-color: #f9fafb;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+  }
+  
+  .full-width {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  /* Range slider */
+  
+  .control-group {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+  
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  
+  .control-label .hint {
+    font-weight: 400;
+  }
+  
+  #speedSlider {
+    width: 100%;
+  }
+  
+  .speed-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  
+  /* Textarea & messages */
+  
+  textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 120px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #111827;
+    background-color: #f9fafb;
+  }
+  
+  textarea:focus {
+    outline: 2px solid var(--accent-soft);
+    outline-offset: 1px;
+    border-color: var(--accent);
+    background-color: #ffffff;
+  }
+  
+  .error-message {
+    margin-top: 6px;
+    margin-bottom: 0;
+    font-size: 0.78rem;
+    color: #b91c1c;
+  }
+  
+  /* Details summary */
+  
+  .details-summary {
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  
+  /* Hints & explanation */
+  
+  .hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    margin-bottom: 8px;
+  }
+  
+  .explanation {
+    font-size: 0.84rem;
+    color: #374151;
+  }
+  
+  .explanation p {
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+  
+  .explanation ul {
+    margin: 0 0 8px 18px;
+    padding: 0;
+  }
+  
+  /* Maze meta info */
+  
+  .maze-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  
+  /* ------------------------
+     Responsive
+     ------------------------ */
+  
+  @media (max-width: 900px) {
+    .app-main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .app-root {
+      padding: 10px;
+    }
+  
+    .app-header {
+      padding-top: 4px;
+    }
+  
+    .title-block h1 {
+      font-size: 1.35rem;
+    }
+  
+    .card {
+      border-radius: 10px;
+    }
+  
+    .card-header {
+      padding: 10px 12px;
+    }
+  
+    .card-body,
+    .canvas-wrapper,
+    .legend,
+    .stats-row {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  
+    .button-row {
+      flex-direction: column;
+    }
+  
+    button {
+      width: 100%;
+      justify-content: center;
+    }
+  }

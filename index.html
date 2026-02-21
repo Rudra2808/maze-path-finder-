@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DAA Mini Project – BFS Shortest Path Visualization</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-root">
+    <header class="app-header">
+      <div class="title-block">
+        <h1>Maze Runner – Shortest Path Visualizer using BFS</h1>
+        <p class="subtitle">DAA Mini Project – BFS Shortest Path Visualization</p>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="visualization-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Maze Visualization</h2>
+              <p class="card-subtitle">Sample Maze (Editable)</p>
+            </div>
+            <div class="maze-meta">
+              <span id="mazeSizeLabel"></span>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="mazeCanvas" width="620" height="420"></canvas>
+          </div>
+
+          <div class="legend">
+            <div class="legend-item">
+              <span class="legend-color wall"></span><span>Wall (1)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color empty"></span><span>Unvisited (0)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color visited"></span><span>Visited</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color frontier"></span><span>Frontier (Queue)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color path"></span><span>Final Shortest Path</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color start"></span><span>Start (fixed at top-left)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color end"></span><span>End (fixed at bottom-right)</span>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-label">BFS Steps (nodes dequeued):</span>
+              <span id="stepCounter" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Status:</span>
+              <span id="statusText" class="stat-value">Ready. Click “Start BFS” to visualize.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>Controls</h2>
+          </div>
+          <div class="card-body">
+            <div class="button-row">
+              <button id="startBfsBtn" class="primary-btn">Start BFS</button>
+              <button id="resetTraversalBtn" class="secondary-btn">Reset</button>
+            </div>
+            <div class="button-row">
+              <button id="resetSampleBtn" class="secondary-btn">Reset to Sample Maze</button>
+            </div>
+
+            <div class="control-group">
+              <label for="speedSlider" class="control-label">
+                Animation Speed
+                <span class="hint">(Slower ←→ Faster)</span>
+              </label>
+              <input
+                type="range"
+                id="speedSlider"
+                min="1"
+                max="5"
+                value="3"
+              />
+              <div class="speed-labels">
+                <span>Slow</span>
+                <span id="speedValue">Medium</span>
+                <span>Fast</span>
+              </div>
+            </div>
+
+            <p class="hint">
+              Tip: You can click on grid cells to toggle between <strong>Path</strong> and
+              <strong>Wall</strong>. Start and End cells are fixed and always remain paths.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Custom Maze Input</h2>
+          </div>
+          <div class="card-body">
+            <details open>
+              <summary class="details-summary">Text-Based Maze Input</summary>
+              <p class="hint">
+                Input a rectangular grid using <strong>0</strong> (free path) and
+                <strong>1</strong> (wall). Rows separated by new lines. Values in a row can
+                be separated by spaces or single digits without spaces.
+              </p>
+              <textarea id="mazeTextarea" rows="10"></textarea>
+              <button id="applyCustomMazeBtn" class="primary-btn full-width">
+                Apply Custom Maze
+              </button>
+              <p id="errorMessage" class="error-message" aria-live="polite"></p>
+            </details>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Designed for DAA Mini Project – BFS Shortest Path Visualization • HTML5, CSS3, Vanilla JavaScript</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
